@@ -110,6 +110,7 @@ function CategoryDetailView({ emirate, categorySlug }) {
             ratio="aspect-auto"
             imgClassName="h-full w-full object-cover"
             eager
+            fetchPriority="high"
             className="absolute inset-0 h-full w-full"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-ink/70 via-ink/60 to-ink/90" />
@@ -318,10 +319,13 @@ const EmirateSections = () => {
         <div className="absolute inset-0">
           <Image
             src={emirate.image}
+            srcSet={emirate.srcSet}
+            sizes="100vw"
             alt={emirate.name}
             ratio="aspect-auto"
             imgClassName="h-full w-full object-cover"
             eager
+            fetchPriority="high"
             className="absolute inset-0 h-full w-full"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-ink/70 via-ink/60 to-ink/90" />

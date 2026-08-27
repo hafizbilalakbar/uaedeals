@@ -23,10 +23,14 @@ export default function EmirateCard({ emirate, communityCount = 0, index = 0 }) 
         <div className="relative aspect-[4/3] w-full overflow-hidden">
           <Image
             src={emirate.image}
+            srcSet={emirate.srcSet}
+            sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
             alt={emirate.name}
             ratio="aspect-[4/3]"
             imgClassName="transition-transform duration-700 ease-out group-hover:scale-110"
             className="h-full w-full"
+            eager={index === 0}
+            fetchPriority={index === 0 ? "high" : "auto"}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/50 to-ink/10 transition-opacity duration-500 group-hover:via-ink/40" />
           <span className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white backdrop-blur transition-all duration-300 group-hover:bg-white/25 group-hover:shadow-[0_0_16px_-4px_rgba(255,255,255,0.3)]">

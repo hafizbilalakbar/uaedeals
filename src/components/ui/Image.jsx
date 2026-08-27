@@ -2,7 +2,18 @@ import React, { useState } from "react";
 
 /**
  * Image with an elegant branded gradient fallback (used when a remote
- * image is unavailable or while it loads). Lazy-loads below the fold.
+ * image is unavailable or while it loads).
+ *
+ * Performance-aware image wrapper:
+ *  - `eager` opts the image into immediate loading + high fetch priority
+ *    (use for LCP / above-the-fold content only).
+ *  - Default is browser-native lazy loading (`loading="lazy"`) for
+ *    below-the-fold content.
+ *  - Supports responsive `srcSet`/`sizes` so the browser downloads the
+ *    smallest variant that fits the viewport instead of an oversized
+ *    original.
+ *  - Stable `ratio` container + optional `width`/`height` prevent layout
+ *    shift (CLS) while images load.
  */
 export default function Image({
   src,
@@ -12,6 +23,12 @@ export default function Image({
   fallbackIcon: Icon,
   eager = false,
   ratio = "aspect-[4/3]",
+  srcSet,
+  sizes,
+  width,
+  height,
+  fetchPriority,
+  loading,
 }) {
   const [failed, setFailed] = useState(false);
 
@@ -29,12 +46,21 @@ export default function Image({
     );
   }
 
+  const imgLoading = loading || (eager ? "eager" : "lazy");
+  const priority =
+    fetchPriority || (eager ? "high" : "auto");
+
   return (
     <div className={`overflow-hidden ${ratio} ${className}`}>
       <img
         src={src}
+        srcSet={srcSet}
+        sizes={sizes}
         alt={alt}
-        loading={eager ? "eager" : "lazy"}
+        width={width}
+        height={height}
+        loading={imgLoading}
+        fetchpriority={priority}
         decoding="async"
         onError={() => setFailed(true)}
         className={`h-full w-full object-cover ${imgClassName}`}

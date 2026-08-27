@@ -161,6 +161,7 @@ export default function Hero() {
               src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=70"
               alt="Dubai skyline with modern architecture"
               eager
+              fetchPriority="high"
               ratio="aspect-[5/4]"
               imgClassName="rounded-[22px]"
               fallbackIcon={MapPin}

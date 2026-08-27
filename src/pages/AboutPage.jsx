@@ -117,7 +117,7 @@ export default function AboutPage() {
                   muted
                   playsInline
                   preload="metadata"
-                  poster="/emirates-images/dubai.png"
+                  poster="/emirates-images/dubai.webp"
                   className="aspect-[16/10] w-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent" />
@@ -310,6 +310,8 @@ export default function AboutPage() {
                   <div className="relative aspect-[16/10] overflow-hidden">
                     <Image
                       src={e.image}
+                      srcSet={e.srcSet}
+                      sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                       alt={e.name}
                       ratio="aspect-[16/10]"
                       imgClassName="transition-transform duration-500 group-hover:scale-110"

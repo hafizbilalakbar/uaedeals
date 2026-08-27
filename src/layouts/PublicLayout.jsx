@@ -62,6 +62,41 @@ export default function PublicLayout() {
     setMegaOpen((v) => !v);
   }, []);
 
+  // ── Early mega-menu image discovery ──────────────────────────────────
+  // The mega-menu panel only mounts after the user opens it, so its <img>
+  // elements are never discovered ahead of time. Prime the browser cache
+  // with the SMALL WebP variants BEFORE the menu is opened (only while the
+  // page is idle, low priority, and never at initial-paint cost). When the
+  // menu finally opens, the thumbnails/grid resolve instantly from cache.
+  useEffect(() => {
+    const urls = [];
+    emirates.forEach((e) => {
+      if (!e.image) return;
+      const base = e.image.replace(/\.webp$/, "");
+      urls.push(`${base}-320w.webp`, `${base}-768w.webp`);
+    });
+    let cancelled = false;
+    const prime = () => {
+      if (cancelled) return;
+      urls.forEach((u) => {
+        try {
+          fetch(u, { priority: "low", cache: "force-cache" }).catch(() => {});
+        } catch {
+          /* low-priority best-effort priming */
+        }
+      });
+    };
+    const id =
+      window.requestIdleCallback
+        ? window.requestIdleCallback(prime, { timeout: 2500 })
+        : setTimeout(prime, 1200);
+    return () => {
+      cancelled = true;
+      if (window.requestIdleCallback) window.cancelIdleCallback(id);
+      else clearTimeout(id);
+    };
+  }, [emirates]);
+
   return (
     <div className={cn("relative min-h-screen overflow-x-clip bg-surface", megaOpen && "z-[55]")}>
       <Header megaOpen={megaOpen} onToggleMega={toggleMega} megaTriggerRef={megaTriggerRef} onHeightChange={setHeaderHeight} />
@@ -142,17 +177,6 @@ function PremiumEmirateFeatureSlider({ emirates, megaOpen }) {
   const active = emirates[activeIdx] || emirates[0];
   const communityCount = useEmirateCommunityCount(active.slug);
 
-  // Preload all images when menu opens
-  useEffect(() => {
-    if (!megaOpen) return;
-    emirates.forEach((e) => {
-      if (e.image) {
-        const p = new Image();
-        p.src = e.image;
-      }
-    });
-  }, [megaOpen, emirates]);
-
   // Auto-rotation — single clean timer, no stacking
   useEffect(() => {
     if (!megaOpen || isHovering || pausedByUser) {
@@ -215,8 +239,11 @@ function PremiumEmirateFeatureSlider({ emirates, megaOpen }) {
               {e.image ? (
                 <img
                   src={e.image}
+                  srcSet={e.srcSet}
+                  sizes="(min-width: 1024px) 420px, 90vw"
                   alt={e.name}
-                  loading={i === 0 ? "eager" : "lazy"}
+                  loading={i === activeIdx ? "eager" : "lazy"}
+                  fetchpriority={i === activeIdx ? "high" : "auto"}
                   decoding="async"
                   className="h-full w-full object-cover"
                   onError={(ev) => {
@@ -301,6 +328,8 @@ function PremiumEmirateFeatureSlider({ emirates, megaOpen }) {
               {e.image ? (
                 <img
                   src={e.image}
+                  srcSet={e.srcSet}
+                  sizes="64px"
                   alt={e.name}
                   loading="lazy"
                   decoding="async"
@@ -354,6 +383,8 @@ function EmiratePremiumGrid({ emirates, megaOpen, setMegaOpen }) {
               {e.image ? (
                 <img
                   src={e.image}
+                  srcSet={e.srcSet}
+                  sizes="44px"
                   alt={e.name}
                   loading="lazy"
                   decoding="async"
