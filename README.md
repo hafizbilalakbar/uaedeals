@@ -175,7 +175,7 @@ Routes live under `/admin` (protected; `robots.txt` disallows `/admin/` and page
 
 | Module | Route | Purpose |
 |--------|-------|---------|
-| Overview | `/admin/dashboard` | Key stats, recent submissions, recent activity |
+| Overview | `/admin/dashboard` | Key stats and recent submissions |
 | Emirates | `/admin/emirates` | Network Builder — manage emirates, categories, order, visibility |
 | Groups | `/admin/groups` | Add / edit / feature / hide WhatsApp communities |
 | Requests | `/admin/requests` | Approve / reject community, business and employer requests |
@@ -185,7 +185,6 @@ Routes live under `/admin` (protected; `robots.txt` disallows `/admin/` and page
 | Ad Packages | `/admin/packages` | Edit general + Real Estate package pricing/features |
 | Ad Submissions | `/admin/submissions` | Review, approve, reject or publish incoming ads |
 | Payments | `/admin/payments` | Verify / reject purchases and payment proofs |
-| Analytics | `/admin/analytics` | Click-level local analytics events |
 | Destinations | `/admin/destinations` | Configure submission delivery destinations |
 | Content | `/admin/content` | Manage site content |
 | Safety & Rules | `/admin/safety` | Manage safety guidance & rules |

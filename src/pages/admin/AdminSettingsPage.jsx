@@ -47,17 +47,6 @@ export default function AdminSettingsPage() {
           <button onClick={resetAll} className="mt-3 inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-brand-red-600/25 bg-brand-red-50 px-4 py-2 text-xs font-bold text-brand-red-700 hover:bg-brand-red-100 sm:mt-5 sm:rounded-full sm:px-5 sm:py-2.5 sm:text-sm"><RotateCcw className="h-3.5 w-3.5 sm:h-4 sm:w-4" /> Reset all</button>
         </Card>
       </div>
-      <Card className="mt-4 sm:mt-6">
-        <h3 className="text-sm font-extrabold text-ink sm:text-lg">Backend readiness</h3>
-        <p className="mt-2 text-xs leading-relaxed text-ink/60 sm:text-sm">The data layer is isolated behind interfaces. A future backend can replace localStorage without UI rewrites.</p>
-        <ol className="mt-2 list-decimal space-y-0.5 pl-4 text-xs text-ink/60 sm:mt-3 sm:space-y-1 sm:pl-5 sm:text-sm">
-          <li>Add server-side authentication.</li>
-          <li>Move secrets to environment variables.</li>
-          <li>Send submissions to backend endpoints.</li>
-          <li>Add real analytics (GA4 or Plausible).</li>
-          <li>Legal review before production launch.</li>
-        </ol>
-      </Card>
       {Dialog}
     </>
   );

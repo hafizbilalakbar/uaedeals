@@ -40,13 +40,13 @@ const AdminEmiratesPage = lazy(() => import("./pages/admin/AdminEmiratesPage"));
 const AdminGroupsPage = lazy(() => import("./pages/admin/AdminGroupsPage"));
 const AdminBusinessesPage = lazy(() => import("./pages/admin/AdminBusinessesPage"));
 const AdminRequestsPage = lazy(() => import("./pages/admin/AdminRequestsPage"));
+const AdminSupportPage = lazy(() => import("./pages/admin/AdminSupportPage"));
 const AdminCompaniesPage = lazy(() => import("./pages/admin/AdminCompaniesPage"));
 const AdminCategoriesPage = lazy(() => import("./pages/admin/AdminCategoriesPage"));
 const AdminRealEstatePage = lazy(() => import("./pages/admin/AdminRealEstatePage"));
 const AdminPackagesPage = lazy(() => import("./pages/admin/AdminPackagesPage"));
 const AdminSubmissionsPage = lazy(() => import("./pages/admin/AdminSubmissionsPage"));
 const AdminPaymentsPage = lazy(() => import("./pages/admin/AdminPaymentsPage"));
-const AdminAnalyticsPage = lazy(() => import("./pages/admin/AdminAnalyticsPage"));
 const AdminDestinationsPage = lazy(() => import("./pages/admin/AdminDestinationsPage"));
 const AdminContentPage = lazy(() => import("./pages/admin/AdminContentPage"));
 const AdminSafetyPage = lazy(() => import("./pages/admin/AdminSafetyPage"));
@@ -104,13 +104,13 @@ export default function App() {
           <Route path="emirates" element={<AdminEmiratesPage />} />
           <Route path="groups" element={<AdminGroupsPage />} />
           <Route path="requests" element={<AdminRequestsPage />} />
+          <Route path="support" element={<AdminSupportPage />} />
           <Route path="companies" element={<AdminCompaniesPage />} />
           <Route path="categories" element={<AdminCategoriesPage />} />
           <Route path="real-estate" element={<AdminRealEstatePage />} />
           <Route path="packages" element={<AdminPackagesPage />} />
           <Route path="submissions" element={<AdminSubmissionsPage />} />
           <Route path="payments" element={<AdminPaymentsPage />} />
-          <Route path="analytics" element={<AdminAnalyticsPage />} />
           <Route path="destinations" element={<AdminDestinationsPage />} />
           <Route path="content" element={<AdminContentPage />} />
           <Route path="safety" element={<AdminSafetyPage />} />

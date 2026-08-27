@@ -543,8 +543,11 @@ export const SUPPORT_EMIRATES = [
   "Not Applicable",
 ];
 
+// Lifecycle statuses shown in the Admin → Support Tickets area.
+export const SUPPORT_TICKET_STATUSES = ["New", "In Review", "In Progress", "Resolved", "Closed"];
+
 export const SupportService = {
-  create({ category, name, email, whatsapp, problemType, emirate, category: relatedCategory, description, attachments }) {
+  create({ category, name, email, whatsapp, subject, problemType, emirate, relatedCategory, businessName, description, attachments, extra }) {
     const ticket = {
       id: uid("sup"),
       refId: refId(),
@@ -552,15 +555,24 @@ export const SupportService = {
       name: name || "",
       email: email || "",
       whatsapp: whatsapp || "",
+      subject: subject || "",
       problemType: problemType || "",
       emirate: emirate || "",
       relatedCategory: relatedCategory || "",
+      businessName: businessName || "",
       description: description || "",
-      attachments: attachments || [],
-      status: "Submitted",
+      attachments: (attachments || []).filter(Boolean).map((a) => ({
+        name: a.name || "attachment",
+        type: a.type || "application/octet-stream",
+        dataUrl: a.dataUrl || "",
+        size: a.size || 0,
+      })),
+      extra: extra || {},
+      status: "New",
       adminNote: "",
+      adminResponses: [],
       createdAt: Date.now(),
-      timeline: [{ at: Date.now(), status: "Submitted", note: "Support request received." }],
+      timeline: [{ at: Date.now(), status: "New", note: "Support request received." }],
     };
     addSupportTicket(ticket);
     return ticket;
@@ -585,6 +597,29 @@ export const SupportService = {
     store.update((s) => ({
       supportTickets: s.supportTickets.filter((t) => t.id !== id),
     }));
+  },
+  // Append a single admin response to a ticket, keeping the conversation
+  // attached to the same request. Returns the updated ticket.
+  respond(id, { text, author }) {
+    const ticket = store.getState().supportTickets.find((t) => t.id === id);
+    if (!ticket || !text?.trim()) return null;
+    const response = {
+      id: uid("resp"),
+      text: text.trim(),
+      author: author || "Admin",
+      at: Date.now(),
+    };
+    const updated = {
+      ...ticket,
+      adminResponses: [...(ticket.adminResponses || []), response],
+      timeline: [
+        ...(ticket.timeline || []),
+        { at: Date.now(), status: ticket.status, note: `Admin response added: ${response.text.slice(0, 80)}` },
+      ],
+      updatedAt: Date.now(),
+    };
+    updateSupportTicket(id, updated);
+    return updated;
   },
   stats() {
     const list = store.getState().supportTickets;

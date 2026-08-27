@@ -106,7 +106,9 @@ export const store = {
 };
 
 export function useStore() {
-  return useSyncExternalStore(store.subscribe, store.getState);
+  // Third arg (getServerSnapshot) keeps server-side rendering of store-backed
+  // components from crashing on the missing-snapshot guard.
+  return useSyncExternalStore(store.subscribe, store.getState, store.getState);
 }
 
 // Convenience setters -------------------------------------------------------

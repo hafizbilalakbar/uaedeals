@@ -2,9 +2,9 @@ import React, { Suspense, useState, useEffect } from "react";
 import { Navigate, NavLink, Outlet, Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  LayoutDashboard, Users, Tags, Building2, Package, Inbox, CreditCard, BarChart3,
+  LayoutDashboard, Users, Tags, Building2, Package, Inbox, CreditCard,
   Send, FileText, ShieldAlert, Settings, LogOut, Menu, X, ExternalLink, Lock,
-  Globe, Store, ClipboardList, Briefcase,
+  Globe, Store, ClipboardList, Briefcase, LifeBuoy,
 } from "lucide-react";
 import Logo from "../components/ui/Logo";
 import { AuthService } from "../lib/services";
@@ -16,13 +16,13 @@ const nav = [
   { to: "/admin/emirates", label: "Emirates", icon: Globe },
   { to: "/admin/groups", label: "Groups", icon: Users },
   { to: "/admin/requests", label: "Requests", icon: ClipboardList },
+  { to: "/admin/support", label: "Support", icon: LifeBuoy },
   { to: "/admin/companies", label: "Companies", icon: Briefcase },
   { to: "/admin/categories", label: "Categories", icon: Tags },
   { to: "/admin/real-estate", label: "Real Estate", icon: Building2 },
   { to: "/admin/packages", label: "Ad Packages", icon: Package },
   { to: "/admin/submissions", label: "Ad Submissions", icon: Inbox },
   { to: "/admin/payments", label: "Payments", icon: CreditCard },
-  { to: "/admin/analytics", label: "Analytics", icon: BarChart3 },
   { to: "/admin/destinations", label: "Destinations", icon: Send },
   { to: "/admin/content", label: "Content", icon: FileText },
   { to: "/admin/safety", label: "Safety & Rules", icon: ShieldAlert },
