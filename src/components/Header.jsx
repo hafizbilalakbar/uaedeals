@@ -6,7 +6,7 @@ import Logo from "./ui/Logo";
 import Button from "./ui/Button";
 import { data } from "../lib/data";
 import { AnalyticsService } from "../lib/services";
-import { desktopNav, publicNav } from "../config/navigation";
+import { desktopNav } from "../config/navigation";
 import { cn } from "../lib/utils";
 
 // NOTE: Mega menu state is managed by PublicLayout. The mega panel renders
@@ -14,6 +14,17 @@ import { cn } from "../lib/utils";
 // receives megaOpen/onToggleMega/megaTriggerRef as props.
 
 const DISMISS_KEY = "uaedeals:announcement-dismissed";
+
+// Curated primary pages shown in the mobile menu. Secondary/utility links
+// (My Packages, About, FAQ, How It Works, Help) live in the site footer so the
+// mobile header stays clean, focused, and fast to scan.
+const MOBILE_PRIMARY = [
+  { label: "Explore UAE", to: "/emirates" },
+  { label: "Communities", to: "/groups" },
+  { label: "Real Estate", to: "/real-estate" },
+  { label: "Pricing", to: "/pricing" },
+  { label: "Advertising", to: "/advertising" },
+];
 
 const QUICK_LINKS = [
   { label: "Real Estate", to: "/real-estate" },
@@ -33,6 +44,7 @@ export default function Header({ megaOpen = false, onToggleMega, megaTriggerRef,
     }
   });
   const headerRef = useRef(null);
+  const menuRef = useRef(null);
   const location = useLocation();
   const promotion = data.getPromotion();
   const emirates = data.getEmirates().filter((e) => e.visible !== false);
@@ -79,6 +91,16 @@ export default function Header({ megaOpen = false, onToggleMega, megaTriggerRef,
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => { document.body.style.overflow = ""; };
+  }, [open]);
+
+  // Close the mobile menu on Escape for accessibility.
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
   const dismiss = () => {
@@ -198,60 +220,90 @@ export default function Header({ megaOpen = false, onToggleMega, megaTriggerRef,
         {open && (
           <motion.div
             className="lg:hidden"
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.22 }}
+            initial={{ opacity: 0, y: -14, scaleY: 0.985 }}
+            animate={{ opacity: 1, y: 0, scaleY: 1 }}
+            exit={{ opacity: 0, y: -14, scaleY: 0.985 }}
+            transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+            style={{ transformOrigin: "top center" }}
           >
-            <div className="mx-3 mt-2 max-h-[calc(100vh-140px)] overflow-y-auto rounded-3xl border border-ink/8 bg-white p-3 shadow-lift">
+            <div
+              ref={menuRef}
+              className="mx-3 mt-2 max-h-[calc(100dvh-120px)] overflow-y-auto rounded-3xl border border-ink/8 bg-white p-3 shadow-lift"
+            >
+              {/* Primary navigation */}
               <nav className="flex flex-col" aria-label="Mobile">
-                <p className="flex items-center gap-1.5 px-4 pb-1 pt-2 text-[11px] font-bold uppercase tracking-wider text-ink/40">
+                <p className="flex items-center gap-1.5 px-3 pb-1 pt-1 text-[11px] font-bold uppercase tracking-wider text-ink/40">
                   <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                  Explore UAE by Emirate
+                  Explore by Emirate
                 </p>
-                {emirates.map((e) => (
-                  <NavLink
-                    key={e.id}
-                    to={`/emirates/${e.slug}`}
-                    onClick={() => setOpen(false)}
-                    className={({ isActive }) =>
-                      cn(
-                        "rounded-2xl px-4 py-2.5 text-[15px] font-semibold transition-all duration-200",
-                        isActive ? "bg-brand-green-50 text-brand-green-800" : "text-ink/80 hover:bg-brand-green-50/60 hover:text-brand-green-800 active:scale-[0.98]"
-                      )
-                    }
-                  >
-                    {e.name}
-                  </NavLink>
-                ))}
-                <div className="my-2 h-px bg-ink/6" />
-                {publicNav.map((item) => (
-                  <NavLink
-                    key={item.to}
-                    to={item.to}
-                    onClick={() => setOpen(false)}
-                    className={({ isActive }) =>
-                      cn(
-                        "rounded-2xl px-4 py-3 text-[15px] font-semibold transition-all duration-200",
-                        isActive ? "bg-brand-green-50 text-brand-green-800" : "text-ink/80 hover:bg-brand-green-50/60 hover:text-brand-green-800 active:scale-[0.98]"
-                      )
-                    }
-                  >
-                    {item.label}
-                  </NavLink>
-                ))}
-                <NavLink
-                  to="/how-it-works"
-                  onClick={() => setOpen(false)}
-                  className={({ isActive }) =>
-                    cn(
-                      "rounded-2xl px-4 py-3 text-[15px] font-semibold transition-all duration-200",
-                      isActive ? "bg-brand-green-50 text-brand-green-800" : "text-ink/80 hover:bg-brand-green-50/60 hover:text-brand-green-800 active:scale-[0.98]"
-                    )
-                  }
-                >
-                  How It Works
-                </NavLink>
+                <div className="grid grid-cols-2 gap-1.5">
+                  {emirates.map((e) => (
+                    <NavLink
+                      key={e.id}
+                      to={`/emirates/${e.slug}`}
+                      onClick={() => setOpen(false)}
+                      className={({ isActive }) =>
+                        cn(
+                          "rounded-xl px-3 py-2 text-sm font-semibold transition-all duration-200",
+                          isActive ? "bg-brand-green-50 text-brand-green-800" : "text-ink/80 hover:bg-brand-green-50/60 hover:text-brand-green-800 active:scale-[0.98]"
+                        )
+                      }
+                    >
+                      {e.name}
+                    </NavLink>
+                  ))}
+                </div>
+
+                <div className="my-2.5 h-px bg-ink/6" />
+
+                <p className="px-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-ink/40">
+                  Explore
+                </p>
+                <div className="flex flex-col">
+                  {MOBILE_PRIMARY.map((item) => (
+                    <NavLink
+                      key={item.to}
+                      to={item.to}
+                      onClick={() => setOpen(false)}
+                      className={({ isActive }) =>
+                        cn(
+                          "rounded-2xl px-3 py-3 text-[15px] font-semibold transition-all duration-200",
+                          isActive ? "bg-brand-green-50 text-brand-green-800" : "text-ink/80 hover:bg-brand-green-50/60 hover:text-brand-green-800 active:scale-[0.98]"
+                        )
+                      }
+                    >
+                      {item.label}
+                    </NavLink>
+                  ))}
+                </div>
+
+                <div className="my-2.5 h-px bg-ink/6" />
+
+                <p className="px-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-ink/40">
+                  More
+                </p>
+                <div className="grid grid-cols-2 gap-1.5 pb-1">
+                  {[
+                    { label: "My Packages", to: "/my-packages" },
+                    { label: "About", to: "/about" },
+                    { label: "FAQ", to: "/faq" },
+                    { label: "Help & Support", to: "/help" },
+                  ].map((item) => (
+                    <NavLink
+                      key={item.to}
+                      to={item.to}
+                      onClick={() => setOpen(false)}
+                      className={({ isActive }) =>
+                        cn(
+                          "rounded-xl px-3 py-2 text-[13px] font-semibold transition-all duration-200",
+                          isActive ? "bg-brand-green-50 text-brand-green-800" : "text-ink/70 hover:bg-brand-green-50/60 hover:text-brand-green-800 active:scale-[0.98]"
+                        )
+                      }
+                    >
+                      {item.label}
+                    </NavLink>
+                  ))}
+                </div>
               </nav>
               <div className="mt-2 border-t border-ink/8 p-3">
                 <Button to="/advertising" variant="primary" className="w-full" onClick={() => setOpen(false)}>

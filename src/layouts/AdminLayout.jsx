@@ -1,5 +1,6 @@
 import React, { Suspense, useState, useEffect } from "react";
 import { Navigate, NavLink, Outlet, Link, useLocation } from "react-router-dom";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   LayoutDashboard, Users, Tags, Building2, Package, Inbox, CreditCard, BarChart3,
   Send, FileText, ShieldAlert, Settings, LogOut, Menu, X, ExternalLink, Lock,
@@ -37,6 +38,20 @@ export default function AdminLayout() {
   const isLogin = pathname === "/admin" || pathname === "/admin/login";
 
   useEffect(() => { setOpen(false); }, [pathname]);
+
+  // Lock body scroll while the mobile drawer is open.
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [open]);
+
+  // Close the drawer on Escape for accessibility.
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
 
   if (!authed && !isLogin) return <Navigate to="/admin/login" replace />;
   if (authed && isLogin) return <Navigate to="/admin/dashboard" replace />;
@@ -127,13 +142,36 @@ export default function AdminLayout() {
         </div>
       </div>
 
-      {/* Mobile drawer */}
-      {open && (
-        <div className="fixed inset-0 z-50 lg:hidden">
-          <div className="absolute inset-0 bg-ink/40 backdrop-blur-sm transition-opacity" onClick={() => setOpen(false)} />
-          <div className="absolute inset-y-0 left-0 w-64 sm:w-72 bg-white shadow-lift">{sidebar}</div>
-        </div>
-      )}
+      {/* Mobile drawer — smooth slide-in from the left with overlay */}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            className="fixed inset-0 z-50 lg:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+          >
+            <div
+              className="absolute inset-0 bg-ink/40 backdrop-blur-sm"
+              onClick={() => setOpen(false)}
+              aria-hidden="true"
+            />
+            <motion.div
+              className="absolute inset-y-0 left-0 w-64 bg-white shadow-lift sm:w-72"
+              initial={{ x: "-100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "-100%" }}
+              transition={{ type: "spring", stiffness: 340, damping: 32 }}
+              role="dialog"
+              aria-modal="true"
+              aria-label="Admin navigation"
+            >
+              {sidebar}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <main className="min-h-screen px-3 py-4 sm:px-5 sm:py-6 lg:ml-56 lg:px-8 lg:py-8 xl:ml-64 xl:px-10 xl:py-10">
         <div className="mb-4 flex items-center gap-1.5 text-[10px] font-semibold text-ink/40 sm:mb-5 sm:text-xs">

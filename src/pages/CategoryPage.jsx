@@ -84,12 +84,12 @@ export default function CategoryPage() {
     <>
       {/* Breadcrumb */}
       <div className="border-b border-ink/8 bg-white">
-        <div className="shell flex items-center gap-1.5 py-4 text-xs font-semibold text-ink/50">
+        <div className="shell flex flex-wrap items-center gap-1.5 py-4 text-xs font-semibold text-ink/50">
           <Link to="/" className="inline-flex items-center gap-1 hover:text-brand-green-700"><Home className="h-3.5 w-3.5" aria-hidden="true" /> Home</Link>
           <ChevronRight className="h-3.5 w-3.5 text-ink/25" aria-hidden="true" />
           <Link to="/categories" className="inline-flex items-center gap-1 hover:text-brand-green-700"><LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" /> Categories</Link>
           <ChevronRight className="h-3.5 w-3.5 text-ink/25" aria-hidden="true" />
-          <span className="text-brand-green-800">{cat.name}</span>
+          <span className="min-w-0 break-words text-brand-green-800">{cat.name}</span>
         </div>
       </div>
 

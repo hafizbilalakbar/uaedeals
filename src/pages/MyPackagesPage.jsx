@@ -442,7 +442,7 @@ export default function MyPackagesPage() {
 
           {/* Tabs + Tables */}
           <div className="mx-auto max-w-5xl">
-            <div className="mb-4 flex gap-1 rounded-xl bg-white p-1 ring-1 ring-ink/8">
+            <div className="mb-4 flex gap-1 overflow-x-auto rounded-xl bg-white p-1 ring-1 ring-ink/8 no-scrollbar">
               {[
                 { id: "orders", label: "Orders & Payments", icon: CreditCard, n: purchases.length },
                 { id: "submissions", label: "Submitted Ads", icon: FileText, n: submissions.length },
@@ -451,7 +451,7 @@ export default function MyPackagesPage() {
                   key={t.id}
                   onClick={() => setTab(t.id)}
                   className={cn(
-                    "flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-bold transition-all",
+                    "flex flex-1 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg px-4 py-2.5 text-sm font-bold transition-all",
                     tab === t.id ? "bg-brand-green-700 text-white shadow-sm" : "text-ink/50 hover:bg-cream/50 hover:text-ink"
                   )}
                 >

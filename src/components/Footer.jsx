@@ -1,7 +1,9 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { ChevronDown } from "lucide-react";
 import Logo from "./ui/Logo";
 import { footerNav } from "../config/navigation";
+import { cn } from "../lib/utils";
 import { site } from "../config/site";
 
 /* ═══════════════════════════════════════════════════════════════════
@@ -52,6 +54,58 @@ function useParallax(speed = 0.2) {
 // ═══════════════════════════════════════════════════════════════════
 // MAIN FOOTER
 // ═══════════════════════════════════════════════════════════════════
+// Mobile-collapsible navigation column. Collapses into an accordion on
+// small screens (compact, no tall unbroken stacks) and stays a static
+// column on lg+ where the 4-column grid applies.
+function FooterColumn({ title, links, colIdx }) {
+  const [open, setOpen] = useState(true);
+
+  return (
+    <nav
+      aria-label={`${title} links`}
+      className="anim-fade-in-up"
+      style={{ animationDelay: `${0.1 + colIdx * 0.08}s` }}
+    >
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        className="mb-2 flex w-full cursor-pointer items-center justify-between gap-2.5 rounded-lg px-2 py-2 text-left transition-colors hover:bg-white/[0.04] lg:cursor-default lg:justify-start lg:rounded-none lg:bg-transparent lg:p-0 lg:pointer-events-none"
+      >
+        <span className="flex items-center gap-2.5">
+          <span className="h-4 w-[3px] rounded-full bg-gradient-to-b from-brand-green-400 to-brand-green-600" />
+          <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/45">
+            {title}
+          </h3>
+        </span>
+        <ChevronDown
+          className={cn(
+            "h-4 w-4 text-white/35 transition-transform duration-300 lg:hidden",
+            open ? "rotate-180" : ""
+          )}
+          aria-hidden="true"
+        />
+      </button>
+      <div className="lg:!block">
+        <ul className={cn("space-y-2.5 overflow-hidden px-2 transition-all duration-300 lg:!max-h-none lg:px-0", open ? "max-h-96" : "max-h-0")}>
+          {links.map((l) => (
+            <li key={l.label}>
+              <Link
+                to={l.to}
+                className="group/link inline-flex items-center text-[13px] font-medium text-white/55 transition-all duration-300 hover:text-white hover:translate-x-0.5"
+              >
+                <span className="relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 after:bg-gradient-to-r after:from-brand-green-400/70 after:to-brand-green-500/40 after:transition-all after:duration-300 after:ease-out group-hover/link:after:w-full">
+                  {l.label}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </nav>
+  );
+}
+
 export default function Footer() {
   const { ref: footerRef, offset } = useParallax(0.18);
   const [videoReady, setVideoReady] = useState(false);
@@ -110,7 +164,7 @@ export default function Footer() {
 
         {/* ── Main Grid: Brand + Navigation ──────────────────── */}
         <div className="shell pt-20 pb-14">
-          <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
+          <div className="grid gap-4 sm:gap-6 lg:grid-cols-[1.3fr_1fr_1fr_1fr] lg:gap-12">
 
             {/* Brand Column */}
             <div className="anim-fade-in-up lg:pr-6">
@@ -137,36 +191,9 @@ export default function Footer() {
               </p>
             </div>
 
-            {/* Navigation Columns — 3 equal columns */}
+            {/* Navigation Columns — compact accordions on mobile, 4-col grid on lg+ */}
             {Object.entries(footerNav).map(([title, links], colIdx) => (
-              <nav
-                key={title}
-                aria-label={`${title} links`}
-                className="anim-fade-in-up"
-                style={{ animationDelay: `${0.1 + colIdx * 0.08}s` }}
-              >
-                {/* Column header with UAE green accent bar */}
-                <div className="mb-5 flex items-center gap-2.5">
-                  <span className="h-4 w-[3px] rounded-full bg-gradient-to-b from-brand-green-400 to-brand-green-600" />
-                  <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/45">
-                    {title}
-                  </h3>
-                </div>
-                <ul className="space-y-2.5">
-                  {links.map((l) => (
-                    <li key={l.label}>
-                      <Link
-                        to={l.to}
-                        className="group/link inline-flex items-center text-[13px] font-medium text-white/55 transition-all duration-300 hover:text-white hover:translate-x-0.5"
-                      >
-                        <span className="relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 after:bg-gradient-to-r after:from-brand-green-400/70 after:to-brand-green-500/40 after:transition-all after:duration-300 after:ease-out group-hover/link:after:w-full">
-                          {l.label}
-                        </span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
+              <FooterColumn key={title} title={title} links={links} colIdx={colIdx} />
             ))}
           </div>
         </div>
