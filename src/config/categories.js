@@ -1,0 +1,152 @@
+// ---------------------------------------------------------------------------
+// categories.js — WhatsApp community categories & filter groups
+// ---------------------------------------------------------------------------
+
+const img = (id, w = 800) =>
+  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=70`;
+
+export const categoryFilters = [
+  "All",
+  "Real Estate",
+  "Cars",
+  "Mobiles",
+  "Electronics",
+  "Furniture",
+  "Services",
+  "Fashion",
+  "Home",
+  "Other",
+];
+
+export const categories = [
+  {
+    id: "real-estate",
+    name: "Real Estate",
+    filter: "Real Estate",
+    icon: "Building2",
+    description: "Buy, sell and rent UAE property — apartments, villas and more.",
+    image: img("1512453979798-5ea266f8880c"),
+    featured: true,
+    hasPage: true,
+    slug: "real-estate",
+    subcategories: ["For Sale", "For Rent", "Off-Plan Projects", "Room / Bed Space", "Commercial", "Holiday Homes"],
+  },
+  {
+    id: "cars",
+    name: "Cars & Vehicles",
+    filter: "Cars",
+    icon: "Car",
+    description: "New and used cars, bikes and vehicles across the UAE.",
+    image: img("1503376780353-7e6692767b70"),
+    featured: true,
+    subcategories: ["Cars", "Bikes", "Heavy Vehicles", "Accessories"],
+  },
+  {
+    id: "mobiles",
+    name: "Mobiles",
+    filter: "Mobiles",
+    icon: "Smartphone",
+    description: "Phones, tablets and mobile accessories from UAE sellers.",
+    image: img("1592750475338-74b7b21085ab"),
+    featured: true,
+    subcategories: ["Phones", "Tablets", "Accessories", "Repair"],
+  },
+  {
+    id: "electronics",
+    name: "Electronics",
+    filter: "Electronics",
+    icon: "Laptop",
+    description: "Laptops, TVs, gaming and consumer electronics.",
+    image: img("1496181133206-80ce9b88a853"),
+    featured: true,
+    subcategories: ["Laptops", "TVs", "Gaming", "Audio", "Cameras"],
+  },
+  {
+    id: "furniture",
+    name: "Furniture",
+    filter: "Furniture",
+    icon: "Armchair",
+    description: "Modern and pre-loved furniture for UAE homes and offices.",
+    image: img("1555041469-a586c61ea9bc"),
+    featured: true,
+    subcategories: ["Sofas", "Beds", "Office", "Outdoor"],
+  },
+  {
+    id: "services",
+    name: "Services",
+    filter: "Services",
+    icon: "Wrench",
+    description: "Professional services and local service providers.",
+    image: img("1600880292203-757bb62b4baf"),
+    featured: true,
+    subcategories: ["Home Services", "Business Services", "Tech", "Events"],
+  },
+  {
+    id: "fashion",
+    name: "Fashion",
+    filter: "Fashion",
+    icon: "ShoppingBag",
+    description: "Clothing, accessories, watches and lifestyle fashion.",
+    image: img("1445205170230-053b83016050"),
+    featured: true,
+    subcategories: ["Clothing", "Watches", "Bags", "Shoes"],
+  },
+  {
+    id: "home-living",
+    name: "Home & Living",
+    filter: "Home",
+    icon: "Home",
+    description: "Home appliances, decor and everyday living essentials.",
+    image: img("1586023492125-27b2c045efd7"),
+    subcategories: ["Appliances", "Decor", "Kitchen", "Garden"],
+  },
+  {
+    id: "beauty",
+    name: "Beauty & Personal Care",
+    filter: "Other",
+    icon: "Sparkles",
+    description: "Beauty products, salons and personal care services.",
+    image: img("1522335789203-aabd1fc54bc9"),
+    subcategories: ["Products", "Salons", "Nails", "Perfumes"],
+  },
+  {
+    id: "sports",
+    name: "Sports & Fitness",
+    filter: "Other",
+    icon: "Dumbbell",
+    description: "Fitness equipment, sports gear and memberships.",
+    image: img("1517836357463-d25dfeac3438"),
+    subcategories: ["Equipment", "Memberships", "Sports Gear"],
+  },
+  {
+    id: "baby-kids",
+    name: "Baby & Kids",
+    filter: "Other",
+    icon: "Baby",
+    description: "Baby gear, kids products and family essentials.",
+    image: img("1503454537195-1dcabb73ffb9"),
+    subcategories: ["Baby Gear", "Toys", "Clothing", "School"],
+  },
+  {
+    id: "free-deals",
+    name: "Free & Deals",
+    filter: "Other",
+    icon: "Tag",
+    description: "Free items, giveaways and special community deals.",
+    image: img("1607082349566-187342175e2f"),
+    subcategories: ["Free Items", "Giveaways", "Flash Deals"],
+  },
+  {
+    id: "other",
+    name: "Other UAE Deals",
+    filter: "Other",
+    icon: "LayoutGrid",
+    description: "Everything else — join the general UAE community.",
+    image: img("1518684079-3c830dcef090"),
+    subcategories: ["General", "Community"],
+  },
+];
+
+export function getCategory(id) {
+  return categories.find((c) => c.id === id || c.filter === id);
+}

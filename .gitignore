@@ -1,0 +1,38 @@
+# Dependencies
+node_modules
+
+# Build output
+dist
+dist-ssr
+*.local
+.vite
+
+# OpenCode tooling (not part of the application)
+.opencode/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+.vitidev.log
+.vitidev.err.log
+build_err.txt
+.vitidev*
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+
+# Temp / backup / draft artifacts (not used by the application)
+*.tmp
+src/pages/EmiratePage_backup.jsx
+src/pages/EmiratePage2.jsx
+
+# OS / editor
+.DS_Store
+Thumbs.db
