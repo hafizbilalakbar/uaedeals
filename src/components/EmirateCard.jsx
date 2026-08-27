@@ -23,8 +23,6 @@ export default function EmirateCard({ emirate, communityCount = 0, index = 0 }) 
         <div className="relative aspect-[4/3] w-full overflow-hidden">
           <Image
             src={emirate.image}
-            srcSet={emirate.srcSet}
-            sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
             alt={emirate.name}
             ratio="aspect-[4/3]"
             imgClassName="transition-transform duration-700 ease-out group-hover:scale-110"

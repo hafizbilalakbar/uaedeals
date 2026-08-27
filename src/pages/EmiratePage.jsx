@@ -319,8 +319,6 @@ const EmirateSections = () => {
         <div className="absolute inset-0">
           <Image
             src={emirate.image}
-            srcSet={emirate.srcSet}
-            sizes="100vw"
             alt={emirate.name}
             ratio="aspect-auto"
             imgClassName="h-full w-full object-cover"

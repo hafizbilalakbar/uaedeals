@@ -65,16 +65,14 @@ export default function PublicLayout() {
   // ── Early mega-menu image discovery ──────────────────────────────────
   // The mega-menu panel only mounts after the user opens it, so its <img>
   // elements are never discovered ahead of time. Prime the browser cache
-  // with the SMALL WebP variants BEFORE the menu is opened (only while the
-  // page is idle, low priority, and never at initial-paint cost). When the
-  // menu finally opens, the thumbnails/grid resolve instantly from cache.
+  // with the emirate WebP BEFORE the menu is opened (only while the page is
+  // idle, low priority, and never at initial-paint cost). When the menu
+  // finally opens, the thumbnails/grid resolve instantly from cache.
   useEffect(() => {
-    const urls = [];
-    emirates.forEach((e) => {
-      if (!e.image) return;
-      const base = e.image.replace(/\.webp$/, "");
-      urls.push(`${base}-320w.webp`, `${base}-768w.webp`);
-    });
+    const urls = emirates
+      .map((e) => e.image)
+      .filter(Boolean)
+      .filter((u, i, arr) => arr.indexOf(u) === i);
     let cancelled = false;
     const prime = () => {
       if (cancelled) return;
@@ -239,8 +237,6 @@ function PremiumEmirateFeatureSlider({ emirates, megaOpen }) {
               {e.image ? (
                 <img
                   src={e.image}
-                  srcSet={e.srcSet}
-                  sizes="(min-width: 1024px) 420px, 90vw"
                   alt={e.name}
                   loading={i === activeIdx ? "eager" : "lazy"}
                   fetchpriority={i === activeIdx ? "high" : "auto"}
@@ -328,8 +324,6 @@ function PremiumEmirateFeatureSlider({ emirates, megaOpen }) {
               {e.image ? (
                 <img
                   src={e.image}
-                  srcSet={e.srcSet}
-                  sizes="64px"
                   alt={e.name}
                   loading="lazy"
                   decoding="async"
@@ -383,8 +377,6 @@ function EmiratePremiumGrid({ emirates, megaOpen, setMegaOpen }) {
               {e.image ? (
                 <img
                   src={e.image}
-                  srcSet={e.srcSet}
-                  sizes="44px"
                   alt={e.name}
                   loading="lazy"
                   decoding="async"

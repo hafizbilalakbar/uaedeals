@@ -310,8 +310,6 @@ export default function AboutPage() {
                   <div className="relative aspect-[16/10] overflow-hidden">
                     <Image
                       src={e.image}
-                      srcSet={e.srcSet}
-                      sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                       alt={e.name}
                       ratio="aspect-[16/10]"
                       imgClassName="transition-transform duration-500 group-hover:scale-110"

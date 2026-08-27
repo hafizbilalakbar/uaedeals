@@ -9,9 +9,6 @@ import React, { useState } from "react";
  *    (use for LCP / above-the-fold content only).
  *  - Default is browser-native lazy loading (`loading="lazy"`) for
  *    below-the-fold content.
- *  - Supports responsive `srcSet`/`sizes` so the browser downloads the
- *    smallest variant that fits the viewport instead of an oversized
- *    original.
  *  - Stable `ratio` container + optional `width`/`height` prevent layout
  *    shift (CLS) while images load.
  */
@@ -23,8 +20,6 @@ export default function Image({
   fallbackIcon: Icon,
   eager = false,
   ratio = "aspect-[4/3]",
-  srcSet,
-  sizes,
   width,
   height,
   fetchPriority,
@@ -54,8 +49,6 @@ export default function Image({
     <div className={`overflow-hidden ${ratio} ${className}`}>
       <img
         src={src}
-        srcSet={srcSet}
-        sizes={sizes}
         alt={alt}
         width={width}
         height={height}
