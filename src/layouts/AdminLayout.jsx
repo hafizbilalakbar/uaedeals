@@ -70,7 +70,7 @@ export default function AdminLayout() {
             alt="UAE Deals"
             width={2048}
             height={682}
-            className="h-8 w-auto max-w-[150px] sm:h-[3.25rem] sm:max-w-[200px]"
+            className="h-12 w-auto max-w-[150px] sm:h-[3.25rem] sm:max-w-[200px]"
             loading="eager"
           />
         </Link>
@@ -136,7 +136,7 @@ export default function AdminLayout() {
             alt="UAE Deals"
             width={2048}
             height={682}
-            className="h-8 w-auto max-w-full sm:h-[3.25rem] sm:max-w-[200px]"
+            className="h-12 w-auto max-w-full sm:h-[3.25rem] sm:max-w-[200px]"
             loading="eager"
           />
         </Link>

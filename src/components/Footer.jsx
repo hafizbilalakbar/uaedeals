@@ -173,7 +173,7 @@ export default function Footer() {
                   alt="UAE Deals"
                   width={2048}
                   height={682}
-                  className="h-10 w-auto max-w-full sm:h-12 md:h-14 lg:h-16"
+                  className="h-12 w-auto max-w-full sm:h-12 md:h-14 lg:h-16"
                   loading="lazy"
                 />
               </Link>
