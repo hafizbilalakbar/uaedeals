@@ -2,7 +2,6 @@ import React, { useEffect, useState, useRef } from "react";
 import { NavLink, Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X, Megaphone, ChevronRight, ChevronDown, MapPin } from "lucide-react";
-import Logo from "./ui/Logo";
 import Button from "./ui/Button";
 import { data } from "../lib/data";
 import { AnalyticsService } from "../lib/services";
@@ -166,7 +165,14 @@ export default function Header({ megaOpen = false, onToggleMega, megaTriggerRef,
       )}>
         <div className="shell flex h-[68px] items-center justify-between gap-4">
           <Link to="/" aria-label="UAE Deals home" className="shrink-0">
-            <Logo variant="light" />
+            <img
+              src="/brand/logo/uae-deals-header-logo.svg?v=2"
+              alt="UAE Deals"
+              width={2048}
+              height={682}
+              className="h-8 w-auto max-w-full sm:h-9 md:h-10 lg:h-[3.25rem]"
+              loading="eager"
+            />
           </Link>
 
           <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Main">

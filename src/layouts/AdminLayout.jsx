@@ -6,7 +6,6 @@ import {
   Send, FileText, ShieldAlert, Settings, LogOut, Menu, X, ExternalLink, Lock,
   Globe, Store, ClipboardList, Briefcase, LifeBuoy,
 } from "lucide-react";
-import Logo from "../components/ui/Logo";
 import { AuthService } from "../lib/services";
 import { usePageMeta } from "../lib/seo";
 import { cn } from "../lib/utils";
@@ -66,7 +65,14 @@ export default function AdminLayout() {
     <div className="flex h-full flex-col">
       <div className="flex items-center justify-between px-4 py-4 sm:px-5 sm:py-5">
         <Link to="/" className="flex items-center gap-2" aria-label="Back to site">
-          <Logo markClassName="h-8 w-8 sm:h-9 sm:w-9" className="scale-[0.92] origin-left" />
+          <img
+            src="/brand/logo/uae-deals-header-logo.svg?v=2"
+            alt="UAE Deals"
+            width={2048}
+            height={682}
+            className="h-8 w-auto max-w-[150px] sm:h-[3.25rem] sm:max-w-[200px]"
+            loading="eager"
+          />
         </Link>
         <button
           type="button"
@@ -125,7 +131,14 @@ export default function AdminLayout() {
       {/* Mobile top bar */}
       <div className="sticky top-0 z-40 flex items-center justify-between border-b border-ink/8 bg-white/90 px-3 py-2.5 backdrop-blur-sm sm:px-4 sm:py-3 lg:hidden">
         <Link to="/" aria-label="Back to site">
-          <Logo markClassName="h-7 w-7 sm:h-8 sm:w-8" />
+          <img
+            src="/brand/logo/uae-deals-header-logo.svg?v=2"
+            alt="UAE Deals"
+            width={2048}
+            height={682}
+            className="h-8 w-auto max-w-full sm:h-[3.25rem] sm:max-w-[200px]"
+            loading="eager"
+          />
         </Link>
         <div className="flex items-center gap-2">
           <span className="inline-flex items-center gap-1 rounded-full bg-ink/5 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-ink/50 sm:px-2.5 sm:text-[10px]">

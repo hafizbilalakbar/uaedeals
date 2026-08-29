@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ChevronDown } from "lucide-react";
-import Logo from "./ui/Logo";
 import { footerNav } from "../config/navigation";
 import { cn } from "../lib/utils";
 import { site } from "../config/site";
@@ -169,12 +168,16 @@ export default function Footer() {
             {/* Brand Column */}
             <div className="anim-fade-in-up lg:pr-6">
               <Link to="/" aria-label="UAE Deals home" className="inline-block transition-all duration-300 hover:scale-[1.03]">
-                <Logo variant="dark" markClassName="h-12 w-12" />
+                <img
+                  src="/brand/logo/uae-deals-footer-logo.svg?v=2"
+                  alt="UAE Deals"
+                  width={2048}
+                  height={682}
+                  className="h-10 w-auto max-w-full sm:h-12 md:h-14 lg:h-16"
+                  loading="lazy"
+                />
               </Link>
-              <p className="mt-6 max-w-[260px] font-display text-[17px] font-bold leading-snug tracking-tight text-white">
-                {site.tagline}
-              </p>
-              <p className="mt-3 max-w-[260px] text-[13px] leading-relaxed text-white/55">
+              <p className="mt-6 max-w-[260px] text-[13px] leading-relaxed text-white/55">
                 {site.shortStatement}
               </p>
 

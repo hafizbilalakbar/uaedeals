@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { Lock, ArrowLeft, Info } from "lucide-react";
-import Logo from "../../components/ui/Logo";
 import { AuthService, simpleHash } from "../../lib/services";
 import { usePageMeta } from "../../lib/seo";
 import { useToast } from "../../components/ui/Toast";
@@ -37,7 +36,14 @@ export default function AdminLoginPage() {
         <Link to="/" className="mb-4 inline-flex items-center gap-1.5 text-xs font-semibold text-ink/50 transition-colors hover:text-brand-green-800 sm:mb-6 sm:text-sm"><ArrowLeft className="h-3.5 w-3.5 sm:h-4 sm:w-4" /> Back to site</Link>
         <div className="rounded-2xl border border-ink/8 bg-white p-5 shadow-lift sm:rounded-[32px] sm:p-8">
           <div className="flex items-center justify-between">
-            <Logo markClassName="h-8 w-8 sm:h-10 sm:w-10" />
+              <img
+                src="/brand/logo/uae-deals-header-logo.svg?v=2"
+                alt="UAE Deals"
+                width={2048}
+                height={682}
+                className="h-8 w-auto max-w-full sm:h-10"
+                loading="eager"
+              />
             <span className="inline-flex items-center gap-1 rounded-full bg-ink/5 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-ink/50 sm:px-2.5 sm:text-[10px]"><Lock className="h-2.5 w-2.5 sm:h-3 sm:w-3" /> Admin</span>
           </div>
           <h1 className="mt-5 text-lg font-extrabold tracking-tight text-ink sm:mt-6 sm:text-2xl">Admin Access</h1>

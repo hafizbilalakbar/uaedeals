@@ -133,7 +133,9 @@ UAE Deals/
 ├── postcss.config.js
 ├── package.json
 ├── public/
-│   ├── favicon.svg
+│   ├── brand/
+│   │   ├── favicon/            # favicon.ico, favicon.svg, PNG sizes, site.webmanifest
+│   │   └── logo/               # uae-deals-header-logo.svg, uae-deals-footer-logo.svg
 │   ├── robots.txt             # disallows /admin/
 │   ├── vercel.json            # SPA rewrite → /index.html
 │   ├── _redirects             # Netlify-style SPA redirect
