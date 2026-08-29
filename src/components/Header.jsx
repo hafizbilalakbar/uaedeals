@@ -171,6 +171,7 @@ export default function Header({ megaOpen = false, onToggleMega, megaTriggerRef,
               width={2048}
               height={682}
               className="h-12 w-auto max-w-full sm:h-9 md:h-10 lg:h-[3.25rem]"
+              style={{ imageRendering: "-webkit-optimize-contrast" }}
               loading="eager"
             />
           </Link>
